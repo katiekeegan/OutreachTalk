@@ -165,7 +165,7 @@ const REVEAL_SLIDE_TITLES = new Set([
   'Autoregression',
   'What ∏ means',
   'Parroting vs. Understanding',
-  'Stochastic Parrots',
+  'The Alignment Problem',
   'Tiny model demo',
   'Data frequency',
   'Bias in the mirror'
