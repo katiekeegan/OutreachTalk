@@ -103,14 +103,6 @@ h1 em { color: var(--accent); font-family: Georgia, serif; font-weight: 500; }
 h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); margin-bottom: 2rem; }
 h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.025em; }
 
-.eyebrow {
-  margin-bottom: .9rem;
-  color: var(--accent-2);
-  font-size: .82rem;
-  font-weight: 900;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
 .lede { max-width: 760px; font-size: clamp(1.2rem, 2.3vw, 1.8rem); line-height: 1.45; }
 
 .hero-grid, .lab-grid, .experiment-grid, .split-demo, .bias-demo, .sampling-grid, .mystery-grid {
@@ -292,7 +284,7 @@ body.show-notes .speaker-notes { display: block; }
 
 /* ── Minimum 18pt body text for presentation readability ── */
 p, li { font-size: clamp(1.2rem, 2vw, 1.5rem); }
-.eyebrow, .prompt-label, .audience-short-url, .microcopy,
+.prompt-label, .audience-short-url, .microcopy,
 .exercise-admin, .live-metrics span { font-size: clamp(.9rem, 1.2vw, 1rem); }
 .lede { font-size: clamp(1.35rem, 2.5vw, 2rem); }
 
@@ -594,7 +586,6 @@ body.audience-dock-visible .slide.active { padding-right: clamp(285px, 26vw, 360
 }
 .capstone-grid .live-exercise-panel { margin: 0; }
 .capstone-model-panel { min-height: 100%; }
-.capstone-model-panel > .eyebrow { margin-bottom: .45rem; }
 .capstone-output-title { margin: 1.15rem 0 .7rem; }
 .capstone-prediction-bars { min-height: 150px; }
 .capstone-slide .final-takeaways { margin-top: 1.35rem; }

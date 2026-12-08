@@ -41,7 +41,6 @@
 </div>
 </section>
 <section aria-labelledby="slide-pb-title" class="slide" data-title="What comes next?">
-<p class="eyebrow">Let's start with a game</p>
 <h2 id="slide-pb-title">Peanut butter and&nbsp;______</h2>
 <div class="pb-choices">
   <button class="pb-choice" data-val="carrots">🥕 carrots</button>
@@ -56,7 +55,6 @@
 </div>
 </section>
 <section aria-labelledby="slide-howknow-title" class="slide" data-title="How did you know?">
-<p class="eyebrow">Breaking down your prediction</p>
 <h2 id="slide-howknow-title">How did you know?</h2>
 <div class="howknow-layout">
   <ul class="expository-list">
@@ -68,7 +66,6 @@
 </div>
 </section>
 <section aria-labelledby="slide-catprob-title" class="slide" data-title="Probability in action">
-<p class="eyebrow">Next-word prediction</p>
 <h2 id="slide-catprob-title">The cat sat on the…</h2>
 <div class="howknow-layout">
   <div class="reveal-item cat-prob-block callout">
@@ -103,7 +100,7 @@
   <div class="callout reveal-item">For example, the chance that the next token is “open,” given the context “At 10 PM, the museum is,” is a conditional probability. Change the context, and the chance can change.</div>
 </section>
 <section aria-labelledby="slide-2-title" class="slide" data-title="Autoregression">
-<p class="eyebrow" id="slide-2-title">How a model generates text</p>
+<h2 id="slide-2-title">How a model generates text</h2>
 <div aria-label="Autoregressive generation steps" class="step-flow">
 <div class="step-card"><span class="step-number">1</span><strong>Read context</strong><code>The museum is</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
@@ -120,7 +117,6 @@
 <aside class="speaker-notes"><strong>Demo idea:</strong> Have four volunteers hold cards: context, probabilities, chosen word, new context. Walk the loop physically.</aside>
 </section>
 <section aria-labelledby="slide-prod-title" class="slide" data-title="What ∏ means">
-<p class="eyebrow">Reading the equation</p>
 <h2 id="slide-prod-title">∏ just means "multiply them all together"</h2>
 <div class="howknow-layout">
   <div class="reveal-item callout">
@@ -144,7 +140,6 @@
 </div>
 </section>
   <section aria-labelledby="slide-parrot-temp-title" class="slide" data-title="Parroting vs. Understanding">
-  <p class="eyebrow">A debate about language models · temperature</p>
 <h2 id="slide-parrot-temp-title">Fluency is not the same as understanding.</h2>
 <ul class="expository-list">
   <li class="reveal-item"><strong>The parrot metaphor:</strong> A model can produce fluent text by learning patterns, without human-like understanding. This is an idea in a debate about language models, not a description of one specific experiment.</li>
@@ -155,7 +150,6 @@
 <aside class="speaker-notes"><strong>Bridge to demo:</strong> The temperature slider in the toy model is the same idea. Set it low and watch it loop. Set it high and watch it go off the rails. Neither setting gives you a mind — just different distributions.</aside>
 </section>
   <section aria-labelledby="slide-alignment-title" class="slide" data-title="The Alignment Problem">
-  <p class="eyebrow">A book worth reading</p>
   <h2 id="slide-alignment-title">The Alignment Problem</h2>
   <p class="lede"><em>Machine Learning and Human Values</em> by Brian Christian</p>
   <ul class="expository-list">
@@ -167,7 +161,6 @@
   <aside class="speaker-notes"><strong>Recommendation:</strong> The stochastic-parrot metaphor is one debated way to think about language models. <em>The Alignment Problem</em> is a broader, accessible tour of a different but related question: how do we get machine-learning systems to reflect human goals and values?</aside>
 </section>
 <section aria-labelledby="slide-3-title" class="slide" data-title="Tiny model demo">
-<p class="eyebrow">Hands-on model</p>
 <h2 id="slide-3-title">Explore a tiny next-word predictor</h2>
 
 <div class="callout model-demo-intro">
@@ -212,7 +205,6 @@
 <aside class="speaker-notes"><strong>Prepared-data demo:</strong> Compare story, math, space, and mixed corpora. Save the audience-built dataset for the final capstone, after visitors have learned what frequency, coverage, representation, context, and sampling do.</aside>
 </section>
 <section aria-labelledby="slide-4-title" class="slide" data-audience-activity="frequency" data-audience-code="2049" data-audience-label="Change the frequencies" data-title="Data frequency">
-<p class="eyebrow">Experiment 1</p>
 <h2 id="slide-4-title">Frequency becomes probability</h2>
 <div class="experiment-grid">
 <div class="panel">
@@ -241,7 +233,6 @@
 <aside class="speaker-notes"><strong>Audience move:</strong> Ask someone to “program” the model by moving sliders. They are programming with examples, not explicit rules.</aside>
 </section>
 <section aria-labelledby="slide-5-title" class="slide" data-audience-activity="coverage" data-audience-code="5827" data-audience-label="Change the training shelf" data-title="Missing data">
-<p class="eyebrow">Experiment 2</p>
 <h2 id="slide-5-title">A model cannot learn examples it never sees</h2>
 <div class="split-demo">
 <div class="panel data-bin">
@@ -264,7 +255,6 @@
 <aside class="speaker-notes"><strong>Clarify:</strong> Large datasets can still have holes. “More data” and “the right data” are different goals.</aside>
 </section>
 <section aria-labelledby="slide-biaspaper-title" class="slide" data-title="Bias in the mirror">
-<p class="eyebrow">Prates, Avelar &amp; Lamb · arXiv 2019</p>
 <h2 id="slide-biaspaper-title">Models don't have opinions. They have statistics.</h2>
 <ul class="expository-list">
 <li class="reveal-item"><strong>The experiment:</strong> They fed Google Translate gender-neutral sentences from Hungarian and Finnish — languages with no gendered pronouns — and asked it to produce English.</li>
@@ -275,7 +265,6 @@
 <aside class="speaker-notes"><strong>Key distinction to draw out:</strong> This is not a values failure — it is a data failure. The fix is not to teach the model ethics; it is to fix the training data, the sampling, or the deployment context. That said, "just fix the data" is harder than it sounds, as the Stochastic Parrots paper argues.</aside>
 </section>
 <section aria-labelledby="slide-6-title" class="slide" data-audience-activity="representation" data-audience-code="4183" data-audience-label="Change representation" data-title="Bias">
-<p class="eyebrow">Experiment 3</p>
 <h2 id="slide-6-title">Skewed examples create skewed associations</h2>
 <div class="bias-demo">
 <div class="panel">
@@ -295,7 +284,6 @@
 <aside class="speaker-notes"><strong>Frame carefully:</strong> The goal is not to claim every output is a direct count. The toy example isolates one mechanism: uneven representation.</aside>
 </section>
 <section aria-labelledby="slide-7-title" class="slide" data-audience-activity="context" data-audience-code="9672" data-audience-label="Switch training worlds" data-title="Context and shift">
-<p class="eyebrow">Experiment 4</p>
 <h2 id="slide-7-title">The same word can live in different worlds</h2>
 <div aria-label="Choose training world" class="world-switcher" role="group">
 <button class="world active" data-world="geometry" type="button">Geometry data</button>
@@ -314,7 +302,6 @@
 <aside class="speaker-notes"><strong>Ask:</strong> In geometry, what does “plane” mean? In travel? A model needs context and suitable training coverage to disambiguate.</aside>
 </section>
 <section aria-labelledby="slide-8-title" class="slide" data-audience-activity="temperature" data-audience-code="3506" data-audience-label="Change temperature" data-title="Sampling">
-<p class="eyebrow">Experiment 5</p>
 <h2 id="slide-8-title">Training data shapes the menu; sampling chooses the meal</h2>
 <div class="sampling-grid">
 <div class="panel">
@@ -332,7 +319,6 @@
 <aside class="speaker-notes"><strong>Analogy:</strong> Training data writes the restaurant menu. Temperature changes whether you always order the bestseller or try something unusual.</aside>
 </section>
 <section aria-labelledby="slide-9-title" class="slide" data-audience-activity="challenge" data-audience-code="6241" data-audience-label="Solve the final challenge" data-title="Dataset challenge">
-<p class="eyebrow">Dataset-reading challenge</p>
 <h2 id="slide-9-title">Can you reverse-engineer the dataset?</h2>
 <div class="mystery-grid">
 <div class="panel mystery-output">
@@ -357,14 +343,12 @@
 
 <aside class="speaker-notes"><strong>Bridge to the capstone:</strong> Once the audience identifies the likely source data, tell them they now get to create a dataset themselves and inspect the prediction it produces.</aside>
 </section><section aria-labelledby="slide-10-title" class="slide capstone-slide" data-audience-activity="live-dataset" data-audience-label="Build the final training dataset" data-title="Audience capstone">
-<p class="eyebrow">Final audience capstone</p>
 <h2 id="slide-10-title">Now you build the training data</h2>
 <p class="lede capstone-lede">Submit examples, moderate them, and watch the approved dataset change what the tiny model predicts.</p>
 <div class="capstone-grid">
 <section aria-labelledby="liveDatasetTitle" class="live-exercise-panel">
 <div class="live-exercise-heading">
 <div>
-<p class="eyebrow">Audience-built dataset</p>
 <h3 id="liveDatasetTitle">Approved examples enter the model live.</h3>
 </div>
 <span class="live-status open" id="liveExerciseBadge">Open</span>
@@ -399,7 +383,6 @@
 </details>
 </section>
 <section aria-labelledby="capstoneModelTitle" class="panel capstone-model-panel">
-<p class="eyebrow">Audience-trained model</p>
 <h3 id="capstoneModelTitle">What did our examples teach?</h3>
 <label for="capstonePrompt">Test prompt</label>
 <input autocomplete="off" id="capstonePrompt" value="the museum is"/>
