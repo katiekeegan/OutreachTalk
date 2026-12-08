@@ -49,13 +49,13 @@ a puzzle can tell a story`
 };
 
 const ACCESS = {
-  predictor: { code: "7316", token: "pr-6c9f3a", title: "Train a tiny model", kicker: "Activity 1", goal: "Make the model sound mathematical without changing its algorithm." },
-  frequency: { code: "2049", token: "fq-92ad71", title: "Change the frequencies", kicker: "Activity 2", goal: "Move the sliders until triangle is more likely than circle." },
-  coverage: { code: "5827", token: "cv-4bd8e2", title: "Change the training shelf", kicker: "Activity 3", goal: "Find the smallest shelf that supports a good Möbius-strip answer." },
-  representation: { code: "4183", token: "rp-7e31c5", title: "Change representation", kicker: "Activity 4", goal: "Find the balance that makes the toy model predict both pronouns equally." },
-  context: { code: "9672", token: "cx-1af684", title: "Switch training worlds", kicker: "Activity 5", goal: "Choose the training world where “plane” means a mathematical surface." },
-  temperature: { code: "3506", token: "tp-83d2b9", title: "Change temperature", kicker: "Activity 6", goal: "Compare samples at the lowest and highest temperatures." },
-  challenge: { code: "6241", token: "ch-5e70af", title: "Reverse-engineer the dataset", kicker: "Final challenge", goal: "Choose the training data that best explains the model’s probabilities." }
+  predictor: { code: "7316", token: "pr-6c9f3a", title: "Train a tiny model", goal: "Make the model sound mathematical without changing its algorithm." },
+  frequency: { code: "2049", token: "fq-92ad71", title: "Change the frequencies", goal: "Move the sliders until triangle is more likely than circle." },
+  coverage: { code: "5827", token: "cv-4bd8e2", title: "Change the training shelf", goal: "Find the smallest shelf that supports a good Möbius-strip answer." },
+  representation: { code: "4183", token: "rp-7e31c5", title: "Change representation", goal: "Find the balance that makes the toy model predict both pronouns equally." },
+  context: { code: "9672", token: "cx-1af684", title: "Switch training worlds", goal: "Choose the training world where “plane” means a mathematical surface." },
+  temperature: { code: "3506", token: "tp-83d2b9", title: "Change temperature", goal: "Compare samples at the lowest and highest temperatures." },
+  challenge: { code: "6241", token: "ch-5e70af", title: "Reverse-engineer the dataset", goal: "Choose the training data that best explains the model’s probabilities." }
 };
 
 const waitingScreen = document.getElementById("waitingScreen");
@@ -64,7 +64,6 @@ const codeInput = document.getElementById("activityCode");
 const codeFeedback = document.getElementById("codeFeedback");
 const activityMount = document.getElementById("activityMount");
 const activityTitle = document.getElementById("activityTitle");
-const activityKicker = document.getElementById("activityKicker");
 const activityGoal = document.getElementById("activityGoal");
 
 class NGramModel {
@@ -174,7 +173,6 @@ function openActivity(name, updateUrl = true) {
   if (!item) return showWaiting("That activity is not available.");
   waitingScreen.hidden = true;
   activityScreen.hidden = false;
-  activityKicker.textContent = item.kicker;
   activityTitle.textContent = item.title;
   activityGoal.textContent = item.goal;
   activityMount.innerHTML = "";
