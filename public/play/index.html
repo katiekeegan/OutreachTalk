@@ -140,26 +140,17 @@
 </div>
 </section>
   <section aria-labelledby="slide-parrot-temp-title" class="slide" data-title="Parroting vs. Understanding">
-<h2 id="slide-parrot-temp-title">Fluency is not the same as understanding.</h2>
+<h2 id="slide-parrot-temp-title">Person or Parrot?</h2>
 <ul class="expository-list">
-  <li class="reveal-item"><strong>The parrot metaphor:</strong> A model can produce fluent text by learning patterns, without human-like understanding. This is an idea in a debate about language models, not a description of one specific experiment.</li>
-<li class="reveal-item"><strong>Temperature: low (≈ 0.1):</strong> Always picks the most probable next word. Output is safe and predictable — but repetitive and boring. The parrot at its most parrot-like.</li>
-<li class="reveal-item"><strong>Temperature: high (≈ 2):</strong> Flattens the probability distribution so unlikely words become competitive. Output is creative and surprising — but can veer into nonsense.</li>
-</ul>
-<div class="callout">Temperature is a dial between "always say the obvious thing" and "say anything." The model does not know which is better — you do. That judgment is human, not statistical.</div>
-<aside class="speaker-notes"><strong>Bridge to demo:</strong> The temperature slider in the toy model is the same idea. Set it low and watch it loop. Set it high and watch it go off the rails. Neither setting gives you a mind — just different distributions.</aside>
-</section>
-  <section aria-labelledby="slide-alignment-title" class="slide" data-title="The Alignment Problem">
-  <h2 id="slide-alignment-title">The Alignment Problem</h2>
-  <p class="lede"><em>Machine Learning and Human Values</em> by Brian Christian</p>
+  <li class="reveal-item">We can always just choose the most likely next token - but this is just repeating patterns from the data! 🦜</li>
+  <li class="reveal-item">How can we make our model sound more "creative" and "original"?</li>
+  <li class="reveal-item"><strong>Temperature:</strong> a way of controlling how parrot-like or text generator is.</li>
   <ul class="expository-list">
-  <li class="reveal-item"><strong>The big question:</strong> How can we make learning systems do what people actually want?</li>
-  <li class="reveal-item"><strong>Why it is hard:</strong> A system can learn from incomplete examples or optimize a convenient proxy—and miss the human goal behind it.</li>
-  <li class="reveal-item"><strong>What the book explores:</strong> Researchers' efforts to connect machine learning with human values, and the difficult choices those efforts bring.</li>
+    <li class="reveal-item"><strong>Low temperature:</strong> always choose the next token with the highest probability</li>
+    <li class="reveal-item"><strong>High temperature:</strong> "flatten" probabilities to make tokens that are less likely in the data have higher chance of being predicted</li>
   </ul>
-  <div class="callout reveal-item">A story-driven introduction to a big idea—not one particular system, experiment, or settled answer.</div>
-  <aside class="speaker-notes"><strong>Recommendation:</strong> The stochastic-parrot metaphor is one debated way to think about language models. <em>The Alignment Problem</em> is a broader, accessible tour of a different but related question: how do we get machine-learning systems to reflect human goals and values?</aside>
-</section>
+  <li class="reveal-item"><strong>Temperature:</strong> a way of controlling how parrot-like or text generator is.</li>
+</ul>
 <section aria-labelledby="slide-3-title" class="slide" data-title="Tiny model demo">
 <h2 id="slide-3-title">Explore a tiny next-word predictor</h2>
 
