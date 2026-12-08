@@ -3,7 +3,6 @@
 const LIVE_APP_BASE = location.pathname.replace(/\/play\/?$/, "");
 const LIVE_API_BASE = `${LIVE_APP_BASE}/api`;
 const liveExerciseBadge = document.getElementById("liveExerciseBadge");
-const topExerciseBadge = document.getElementById("exerciseStatusBadge");
 const finalizedBanner = document.getElementById("finalizedBanner");
 const approvedDatasetList = document.getElementById("approvedDatasetList");
 const useApprovedDataset = document.getElementById("useApprovedDataset");
@@ -45,8 +44,6 @@ function renderLiveState(state) {
   const statusText = finalized ? "Finalized" : "Open";
   liveExerciseBadge.textContent = statusText;
   liveExerciseBadge.className = `live-status ${finalized ? "finalized" : "open"}`;
-  topExerciseBadge.textContent = finalized ? "Exercise finalized" : "Exercise open";
-  topExerciseBadge.className = `exercise-status-badge ${finalized ? "exercise-finalized" : "exercise-open"}`;
   finalizedBanner.hidden = !finalized;
 
   document.getElementById("livePendingCount").textContent = state.counts?.pending || 0;

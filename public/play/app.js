@@ -212,7 +212,7 @@ const audienceCodeRow = document.getElementById('audienceCodeRow');
 const audienceCode = document.getElementById('audienceCode');
 const audienceDockCopy = document.getElementById('audienceDockCopy');
 const audienceShortUrl = document.getElementById('audienceShortUrl');
-const exerciseStatusBadge = document.getElementById('exerciseStatusBadge');
+const fullscreenButton = document.getElementById('fullscreenButton');
 let audienceDockEnabled = true;
 let currentSlide = 0;
 
@@ -278,6 +278,10 @@ function updateAudienceDock(slide) {
 
 function showSlide(index) {
   const target = Math.max(0, Math.min(slides.length - 1, index));
+  if (target !== currentSlide) {
+    revealState[currentSlide] = 0;
+    applyReveal(currentSlide);
+  }
   slides.forEach((slide, i) => {
     slide.classList.toggle('active', i === target);
     slide.classList.toggle('exit-left', i < target);
@@ -290,9 +294,6 @@ function showSlide(index) {
   document.title = `${slides[target].dataset.title} — Training Data Lab`;
   slides[target].scrollTop = 0;
   applyReveal(target);
-  if (exerciseStatusBadge) {
-    exerciseStatusBadge.hidden = slides[target].dataset.audienceActivity !== 'live-dataset';
-  }
   updateAudienceDock(slides[target]);
 }
 
@@ -328,10 +329,15 @@ audienceToggle?.addEventListener('click', () => {
   updateAudienceDock(slides[currentSlide]);
 });
 
-document.getElementById('fullscreenButton').addEventListener('click', async () => {
+function updateFullscreenButton() {
+  fullscreenButton.hidden = Boolean(document.fullscreenElement);
+}
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+updateFullscreenButton();
+
+fullscreenButton.addEventListener('click', async () => {
   try {
-    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
-    else await document.exitFullscreen();
+    await document.documentElement.requestFullscreen();
   } catch (error) {
     console.warn('Fullscreen is not available in this browser.', error);
   }

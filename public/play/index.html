@@ -12,11 +12,9 @@
 <a class="skip-link" href="#slides">Skip to presentation</a>
 <header aria-label="Presentation controls" class="topbar">
 <div class="brand">
-<span aria-hidden="true" class="brand-mark">∑</span>
 <span>MoMath Unlimited Talk</span>
 </div>
 <div class="topbar-actions">
-<span class="exercise-status-badge exercise-open" hidden="" id="exerciseStatusBadge">Exercise open</span>
 <button aria-pressed="true" class="icon-button" id="audienceToggle" title="Show or hide the audience QR panel" type="button">Audience QR</button>
 <button class="icon-button" id="fullscreenButton" title="Enter fullscreen" type="button">Fullscreen</button>
 <span aria-live="polite" class="slide-counter" id="slideCounter">1</span>
@@ -61,10 +59,12 @@
 <p class="eyebrow">Breaking down your prediction</p>
 <h2 id="slide-howknow-title">How did you know?</h2>
 <div class="howknow-layout">
-  <div class="reveal-item clue-item">You've heard "peanut butter and jelly" before.</div>
-  <div class="reveal-item clue-item">You've noticed a pattern.</div>
-  <div class="reveal-item clue-item">You guessed the most likely answer.</div>
-  <div class="reveal-item clue-item">You could still choose something completely unexpected.</div>
+  <ul class="expository-list">
+    <li class="reveal-item">You've heard "peanut butter and jelly" before.</li>
+    <li class="reveal-item">You've noticed a pattern.</li>
+    <li class="reveal-item">You guessed the most likely answer.</li>
+    <li class="reveal-item">You could still choose something completely unexpected.</li>
+  </ul>
 </div>
 </section>
 <section aria-labelledby="slide-catprob-title" class="slide" data-title="Probability in action">
@@ -87,22 +87,20 @@
 </div>
 </section>
 <section aria-labelledby="slide-context-title" class="slide" data-title="Context and tokens">
-<p class="eyebrow">Two useful building blocks</p>
 <h2 id="slide-context-title">Context and tokens</h2>
-<div class="two-column-notes">
-  <div class="reveal-item"><strong>Context</strong><p>The text the model has seen so far. In “The museum is ___,” the context is “The museum is.”</p></div>
-  <div class="reveal-item"><strong>Token</strong><p>A piece of text the model reads or predicts. A token can be a whole word, part of a word, or punctuation.</p></div>
-</div>
+  <ul class="expository-list">
+    <li class="reveal-item"><strong>Context:</strong> The text the model has seen so far. In “The museum is ___,” the context is “The museum is.”</li>
+    <li class="reveal-item"><strong>Token:</strong> A piece of text the model reads or predicts. A token can be a whole word, part of a word, or punctuation.</li>
+  </ul>
 <div class="callout reveal-item">For each step, the model uses the context to predict a next token.</div>
 </section>
 <section aria-labelledby="slide-probability-title" class="slide" data-title="Probability and context">
-<p class="eyebrow">A chance, given what came before</p>
 <h2 id="slide-probability-title">Probability and context</h2>
-<div class="two-column-notes">
-  <div class="reveal-item"><strong>Probability</strong><p>A measure of how likely something is, from 0% (impossible) to 100% (certain).</p></div>
-  <div class="reveal-item"><strong>Conditional probability</strong><p>The chance of something happening given that we already know something else.</p></div>
-</div>
-<div class="callout reveal-item">For example, the chance that the next token is “open,” given the context “The museum is,” is a conditional probability. Change the context, and the chance can change.</div>
+  <ul class="expository-list">
+    <li class="reveal-item"><strong>Probability:</strong> A measure of how likely something is, from 0% (impossible) to 100% (certain).</li>
+    <li class="reveal-item"><strong>Conditional probability:</strong> The chance of something happening given that we already know something else.</li>
+  </ul>
+  <div class="callout reveal-item">For example, the chance that the next token is “open,” given the context “At 10 PM, the museum is,” is a conditional probability. Change the context, and the chance can change.</div>
 </section>
 <section aria-labelledby="slide-2-title" class="slide" data-title="Autoregression">
 <p class="eyebrow" id="slide-2-title">How a model generates text</p>
@@ -148,11 +146,11 @@
   <section aria-labelledby="slide-parrot-temp-title" class="slide" data-title="Parroting vs. Understanding">
 <p class="eyebrow">The Stochastic Parrots question · temperature</p>
 <h2 id="slide-parrot-temp-title">Fluency is not the same as understanding.</h2>
-<div class="definition-grid">
-<div><span>The parrot claim</span><p>A model stitches together statistically plausible sequences without any comprehension of meaning. Confident-sounding output is not evidence of thought.</p></div>
-<div><span>Temperature: low (≈ 0.1)</span><p>Always picks the most probable next word. Output is safe and predictable — but repetitive and boring. The parrot at its most parrot-like.</p></div>
-<div><span>Temperature: high (≈ 2)</span><p>Flattens the probability distribution so unlikely words become competitive. Output is creative and surprising — but can veer into nonsense.</p></div>
-</div>
+<ul class="expository-list">
+<li class="reveal-item"><strong>The parrot claim:</strong> A model stitches together statistically plausible sequences without any comprehension of meaning. Confident-sounding output is not evidence of thought.</li>
+<li class="reveal-item"><strong>Temperature: low (≈ 0.1):</strong> Always picks the most probable next word. Output is safe and predictable — but repetitive and boring. The parrot at its most parrot-like.</li>
+<li class="reveal-item"><strong>Temperature: high (≈ 2):</strong> Flattens the probability distribution so unlikely words become competitive. Output is creative and surprising — but can veer into nonsense.</li>
+</ul>
 <div class="callout">Temperature is a dial between "always say the obvious thing" and "say anything." The model does not know which is better — you do. That judgment is human, not statistical.</div>
 <aside class="speaker-notes"><strong>Bridge to demo:</strong> The temperature slider in the toy model is the same idea. Set it low and watch it loop. Set it high and watch it go off the rails. Neither setting gives you a mind — just different distributions.</aside>
 </section>
@@ -160,11 +158,11 @@
 <p class="eyebrow">Academic context · FAccT 2021</p>
 <h2 id="slide-sp-title">"On the Dangers of Stochastic Parrots"</h2>
 <p class="lede">Bender, Gebru, McMillan-Major, Shmitchell</p>
-<div class="definition-grid">
-<div><span>Bias at scale</span><p>Models trained on internet text inherit and amplify the biases in that data — and at scale those patterns affect millions of people.</p></div>
-<div><span>Cost</span><p>Training very large models consumes enormous energy and financial resources that are unequally distributed.</p></div>
-<div><span>The parrot claim</span><p>Fluent text is not evidence of understanding. A model stitches together statistically plausible sequences without comprehending meaning.</p></div>
-</div>
+    <ul class="expository-list">
+    <li class="reveal-item"><strong>Bias at scale:</strong> Models trained on internet text inherit and amplify the biases in that data — and at scale those patterns affect millions of people.</li>
+    <li class="reveal-item"><strong>Cost:</strong> Training very large models consumes enormous energy and financial resources that are unequally distributed.</li>
+    <li class="reveal-item"><strong>The parrot claim:</strong> Fluent text is not evidence of understanding. A model stitches together statistically plausible sequences without comprehending meaning.</li>
+    </ul>
 <div class="warning-callout"><strong>The controversy:</strong> Google pressured the authors to retract the paper. Lead researcher Timnit Gebru — known for her work on algorithmic bias — was fired. Co-lead Margaret Mitchell was fired shortly after. The case is now a reference point in debates about corporate AI governance and the suppression of safety-critical research. Karen Hao's reporting in MIT Technology Review (April 2021) is the best starting point.</div>
 <aside class="speaker-notes"><strong>For the room:</strong> The parrot claim is contested — critics argue it conflates statistical competence with the absence of something meaningful. What is not contested: the bias-at-scale argument, and the institutional controversy. Both are relevant to what we are about to do: ask an audience to build a dataset.</aside>
 </section>
@@ -268,11 +266,11 @@
 <section aria-labelledby="slide-biaspaper-title" class="slide" data-title="Bias in the mirror">
 <p class="eyebrow">Prates, Avelar &amp; Lamb · arXiv 2019</p>
 <h2 id="slide-biaspaper-title">Models don't have opinions. They have statistics.</h2>
-<div class="definition-grid">
-<div><span>The experiment</span><p>They fed Google Translate gender-neutral sentences from Hungarian and Finnish — languages with no gendered pronouns — and asked it to produce English.</p></div>
-<div><span>What they found</span><p>"ő egy mérnök" (gender-neutral: "they are an engineer") → <em>"he is an engineer."</em> The model picked a gender it was never given, because engineers in its training data were mostly men.</p></div>
-<div><span>The amplification problem</span><p>STEM roles went male 72% of the time — worse than actual workforce numbers. The model didn't just reflect the data's imbalance. It exaggerated it.</p></div>
-</div>
+<ul class="expository-list">
+<li class="reveal-item"><strong>The experiment:</strong> They fed Google Translate gender-neutral sentences from Hungarian and Finnish — languages with no gendered pronouns — and asked it to produce English.</li>
+<li class="reveal-item"><strong>What they found:</strong> "ő egy mérnök" (gender-neutral: "they are an engineer") → <em>"he is an engineer."</em> The model picked a gender it was never given, because engineers in its training data were mostly men.</li>
+<li class="reveal-item"><strong>The amplification problem:</strong> STEM roles went male 72% of the time — worse than actual workforce numbers. The model didn't just reflect the data's imbalance. It exaggerated it.</li>
+</ul>
 <div class="callout">A model has no beliefs about who should be an engineer. It has counts. The bias is upstream, in the corpus — the model is a very literal mirror. The danger is that the mirror can magnify.</div>
 <aside class="speaker-notes"><strong>Key distinction to draw out:</strong> This is not a values failure — it is a data failure. The fix is not to teach the model ethics; it is to fix the training data, the sampling, or the deployment context. That said, "just fix the data" is harder than it sounds, as the Stochastic Parrots paper argues.</aside>
 </section>
