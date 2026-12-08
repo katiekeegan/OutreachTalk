@@ -16,11 +16,10 @@
 <span>MoMath Unlimited Talk</span>
 </div>
 <div class="topbar-actions">
-<button aria-pressed="false" class="icon-button" id="notesToggle" title="Toggle presenter notes" type="button">Notes</button>
 <span class="exercise-status-badge exercise-open" hidden="" id="exerciseStatusBadge">Exercise open</span>
 <button aria-pressed="true" class="icon-button" id="audienceToggle" title="Show or hide the audience QR panel" type="button">Audience QR</button>
 <button class="icon-button" id="fullscreenButton" title="Enter fullscreen" type="button">Fullscreen</button>
-<span aria-live="polite" class="slide-counter" id="slideCounter">1 / 10</span>
+<span aria-live="polite" class="slide-counter" id="slideCounter">1</span>
 </div>
 </header>
 <aside aria-label="Audience participation link" aria-live="polite" class="audience-dock" id="audienceDock">
@@ -87,8 +86,26 @@
   </div>
 </div>
 </section>
+<section aria-labelledby="slide-context-title" class="slide" data-title="Context and tokens">
+<p class="eyebrow">Two useful building blocks</p>
+<h2 id="slide-context-title">Context and tokens</h2>
+<div class="two-column-notes">
+  <div class="reveal-item"><strong>Context</strong><p>The text the model has seen so far. In “The museum is ___,” the context is “The museum is.”</p></div>
+  <div class="reveal-item"><strong>Token</strong><p>A piece of text the model reads or predicts. A token can be a whole word, part of a word, or punctuation.</p></div>
+</div>
+<div class="callout reveal-item">For each step, the model uses the context to predict a next token.</div>
+</section>
+<section aria-labelledby="slide-probability-title" class="slide" data-title="Probability and context">
+<p class="eyebrow">A chance, given what came before</p>
+<h2 id="slide-probability-title">Probability and context</h2>
+<div class="two-column-notes">
+  <div class="reveal-item"><strong>Probability</strong><p>A measure of how likely something is, from 0% (impossible) to 100% (certain).</p></div>
+  <div class="reveal-item"><strong>Conditional probability</strong><p>The chance of something happening given that we already know something else.</p></div>
+</div>
+<div class="callout reveal-item">For example, the chance that the next token is “open,” given the context “The museum is,” is a conditional probability. Change the context, and the chance can change.</div>
+</section>
 <section aria-labelledby="slide-2-title" class="slide" data-title="Autoregression">
-<h2 id="slide-2-title">One word at a time</h2>
+<p class="eyebrow" id="slide-2-title">How a model generates text</p>
 <div aria-label="Autoregressive generation steps" class="step-flow">
 <div class="step-card"><span class="step-number">1</span><strong>Read context</strong><code>The museum is</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>

@@ -156,13 +156,25 @@ class NGramModel {
 const slides = [...document.querySelectorAll('.slide')];
 
 // ── Progressive reveal ────────────────────────────────────────────────────
-// Slides (0-indexed) that use reveal; 0 = title (no items), rest have content
-const REVEAL_SLIDE_INDICES = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 11]); // What comes next, How did you know, Probability in action, LM today, SP, What we use, Parroting vs Understanding, Autoregression, Product symbol
+const REVEAL_SLIDE_TITLES = new Set([
+  'What comes next?',
+  'How did you know?',
+  'Probability in action',
+  'Context and tokens',
+  'Probability and context',
+  'Autoregression',
+  'What ∏ means',
+  'Parroting vs. Understanding',
+  'Stochastic Parrots',
+  'Tiny model demo',
+  'Data frequency',
+  'Bias in the mirror'
+]);
 const REVEAL_SELECTOR = '.step-card, .definition-grid > div, .two-column-notes > div, .callout, .warning-callout, .equation-card, .reveal-item';
 const revealState = {}; // slideIndex -> count revealed so far
 
 function getRevealItems(idx) {
-  if (!REVEAL_SLIDE_INDICES.has(idx)) return [];
+  if (!REVEAL_SLIDE_TITLES.has(slides[idx].dataset.title)) return [];
   return [...slides[idx].querySelectorAll(REVEAL_SELECTOR)];
 }
 
@@ -184,13 +196,7 @@ function tryAdvance() {
 }
 
 function tryRetreat() {
-  const prevIdx = currentSlide - 1;
-  if (prevIdx >= 0) {
-    // Arriving at previous slide: show all its items
-    const items = getRevealItems(prevIdx);
-    revealState[prevIdx] = items.length;
-  }
-  showSlide(prevIdx);
+  showSlide(currentSlide - 1);
 }
 // ─────────────────────────────────────────────────────────────────────────
 
@@ -278,7 +284,7 @@ function showSlide(index) {
     slide.setAttribute('aria-hidden', i === target ? 'false' : 'true');
   });
   currentSlide = target;
-  slideCounter.textContent = `${target + 1} / ${slides.length}`;
+  slideCounter.textContent = String(target + 1);
   prevButton.disabled = target === 0;
   nextButton.disabled = target === slides.length - 1;
   document.title = `${slides[target].dataset.title} — Training Data Lab`;
@@ -316,13 +322,6 @@ document.addEventListener('touchend', event => {
   if (Math.abs(delta) > 70) delta < 0 ? tryAdvance() : tryRetreat();
   touchStartX = null;
 }, { passive: true });
-
-const notesToggle = document.getElementById('notesToggle');
-notesToggle.addEventListener('click', () => {
-  const on = document.body.classList.toggle('show-notes');
-  notesToggle.setAttribute('aria-pressed', String(on));
-});
-
 
 audienceToggle?.addEventListener('click', () => {
   audienceDockEnabled = !audienceDockEnabled;
