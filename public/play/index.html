@@ -145,8 +145,22 @@
     <li class="reveal-item"><strong>Low temperature:</strong> always choose the next token with the highest probability</li>
     <li class="reveal-item"><strong>High temperature:</strong> "flatten" probabilities to make tokens that are less likely in the data have higher chance of being predicted</li>
   </ul>
-  <li class="reveal-item"><strong>Temperature:</strong> a way of controlling how parrot-like or text generator is.</li>
 </ul>
+</section>
+  <section aria-labelledby="slide-8-title" class="slide" data-audience-activity="temperature" data-audience-code="3506" data-audience-label="Change temperature" data-title="Sampling">
+<h2 id="slide-8-title">Fighting memorization 🔥</h2>
+<div class="sampling-grid">
+<div class="panel">
+<label for="samplingTemperature">Temperature <output id="samplingTempOutput">0.7</output></label>
+<input id="samplingTemperature" max="2" min="0.1" step="0.1" type="range" value="0.7"/>
+<button class="primary" id="resampleButton" type="button">Sample 8 times</button>
+<p class="microcopy">🥶 low temperature just chooses things that are most likely. 🔥 high temperature makes things more varied.</p>
+</div>
+<div class="panel">
+<p class="experiment-prompt">After “math can be”:</p>
+<div class="sample-results" id="sampleResults"></div>
+</div>
+</div>
 </section>
 <section aria-labelledby="slide-stochastic-parrots-title" class="slide" data-title="On the Dangers of Stochastic Parrots">
 <h2 id="slide-stochastic-parrots-title">On the Dangers of Stochastic Parrots</h2>
@@ -278,22 +292,6 @@
 <div><span>Distribution shift</span><p>A mismatch between worlds.</p></div>
 </div>
 <aside class="speaker-notes"><strong>Ask:</strong> In geometry, what does “plane” mean? In travel? A model needs context and suitable training coverage to disambiguate.</aside>
-</section>
-<section aria-labelledby="slide-8-title" class="slide" data-audience-activity="temperature" data-audience-code="3506" data-audience-label="Change temperature" data-title="Sampling">
-<h2 id="slide-8-title">Fighting memorization 🔥</h2>
-<div class="sampling-grid">
-<div class="panel">
-<label for="samplingTemperature">Temperature <output id="samplingTempOutput">0.7</output></label>
-<input id="samplingTemperature" max="2" min="0.1" step="0.1" type="range" value="0.7"/>
-<button class="primary" id="resampleButton" type="button">Sample 8 times</button>
-<p class="microcopy">🥶 low temperature just chooses things that are most likely. 🔥 high temperature makes things more varied.</p>
-</div>
-<div class="panel">
-<p class="experiment-prompt">After “math can be”:</p>
-<div class="sample-results" id="sampleResults"></div>
-</div>
-</div>
-<aside class="speaker-notes"><strong>Analogy:</strong> Training data writes the restaurant menu. Temperature changes whether you always order the bestseller or try something unusual.</aside>
 </section>
 <section aria-labelledby="slide-9-title" class="slide" data-audience-activity="challenge" data-audience-code="6241" data-audience-label="Solve the final challenge" data-title="Dataset challenge">
 <h2 id="slide-9-title">Reverse-engineering - what dataset did this?</h2>
