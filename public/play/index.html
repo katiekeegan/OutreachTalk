@@ -97,7 +97,7 @@
     <li class="reveal-item"><strong>Probability:</strong> A measure of how likely something is, from 0% (impossible) to 100% (certain).</li>
     <li class="reveal-item"><strong>Conditional probability:</strong> The chance of something happening given that we already know something else.</li>
   </ul>
-  <div class="callout reveal-item">For example, the chance that the next token is “open,” given the context “At 10 PM, the museum is,” is a conditional probability. Change the context, and the chance can change.</div>
+  <div class="callout reveal-item">For example, the chance that the next token is “open,” given the context “At 10 PM, the museum is,” is a conditional probability.</div>
 </section>
 <section aria-labelledby="slide-2-title" class="slide" data-title="Autoregression">
 <h2 id="slide-2-title">How a model generates text</h2>
@@ -113,14 +113,13 @@
 <div class="equation-card">
 <span class="equation">P(text) = ∏ P(next token | earlier tokens)</span>
 </div>
-<div class="callout">The model does not retrieve one memorized answer. It repeatedly chooses from a distribution.</div>
 <aside class="speaker-notes"><strong>Demo idea:</strong> Have four volunteers hold cards: context, probabilities, chosen word, new context. Walk the loop physically.</aside>
 </section>
 <section aria-labelledby="slide-prod-title" class="slide" data-title="What ∏ means">
 <h2 id="slide-prod-title">∏ just means "multiply them all together"</h2>
 <div class="howknow-layout">
   <div class="reveal-item callout">
-    To find the probability of a whole sentence, multiply the probability of each word given everything before it.
+    To compute the probability of a sentence being generated, we multiply the probability of all the words coming before it. Rarer words shrink probabilities in the product.
   </div>
   <div class="reveal-item prod-example">
     <p class="prod-label">P("The cat sat")</p>
@@ -133,9 +132,6 @@
       <div class="prod-times prod-equals">=</div>
       <div class="prod-step prod-result">P("The cat sat")<span class="prod-val">≈ 0.066</span></div>
     </div>
-  </div>
-  <div class="reveal-item callout">
-    Rarer words make the product smaller. A surprising sentence has a tiny probability — but it can still be chosen.
   </div>
 </div>
 </section>
@@ -249,16 +245,6 @@
 </div>
 <aside class="speaker-notes"><strong>Clarify:</strong> Large datasets can still have holes. “More data” and “the right data” are different goals.</aside>
 </section>
-<section aria-labelledby="slide-biaspaper-title" class="slide" data-title="Bias in the mirror">
-<h2 id="slide-biaspaper-title">Models don't have opinions. They have statistics.</h2>
-<ul class="expository-list">
-<li class="reveal-item"><strong>The experiment:</strong> They fed Google Translate gender-neutral sentences from Hungarian and Finnish — languages with no gendered pronouns — and asked it to produce English.</li>
-<li class="reveal-item"><strong>What they found:</strong> "ő egy mérnök" (gender-neutral: "they are an engineer") → <em>"he is an engineer."</em> The model picked a gender it was never given, because engineers in its training data were mostly men.</li>
-<li class="reveal-item"><strong>The amplification problem:</strong> STEM roles went male 72% of the time — worse than actual workforce numbers. The model didn't just reflect the data's imbalance. It exaggerated it.</li>
-</ul>
-<div class="callout">A model has no beliefs about who should be an engineer. It has counts. The bias is upstream, in the corpus — the model is a very literal mirror. The danger is that the mirror can magnify.</div>
-<aside class="speaker-notes"><strong>Key distinction to draw out:</strong> This is not a values failure — it is a data failure. The fix is not to teach the model ethics; it is to fix the training data, the sampling, or the deployment context. That said, "just fix the data" is harder than it sounds, as the Stochastic Parrots paper argues.</aside>
-</section>
 <section aria-labelledby="slide-6-title" class="slide" data-audience-activity="representation" data-audience-code="4183" data-audience-label="Change representation" data-title="Bias">
 <h2 id="slide-6-title">Skewed examples create skewed associations</h2>
 <div class="bias-demo">
@@ -271,15 +257,12 @@
 </div>
 <div class="panel">
 <h3>Prediction after “the scientist said”</h3>
-<div class="big-bars" id="biasChart"></div>
-<p class="takeaway">This toy model is not discovering who scientists are. It is reflecting which sentence patterns were repeated.</p>
-</div>
 </div>
 <div class="warning-callout"><strong>Important:</strong> Real bias is more complicated than one slider. It can enter through selection, labeling, historical inequity, filtering, objectives, and deployment choices.</div>
 <aside class="speaker-notes"><strong>Frame carefully:</strong> The goal is not to claim every output is a direct count. The toy example isolates one mechanism: uneven representation.</aside>
 </section>
 <section aria-labelledby="slide-7-title" class="slide" data-audience-activity="context" data-audience-code="9672" data-audience-label="Switch training worlds" data-title="Context and shift">
-<h2 id="slide-7-title">The same word can live in different worlds</h2>
+<h2 id="slide-7-title">What worlds do our datasets and models live in?</h2>
 <div aria-label="Choose training world" class="world-switcher" role="group">
 <button class="world active" data-world="geometry" type="button">Geometry data</button>
 <button class="world" data-world="music" type="button">Music data</button>
@@ -290,9 +273,9 @@
 <div class="prediction-cloud" id="worldPredictions"></div>
 </div>
 <div class="definition-grid">
-<div><span>Training distribution</span><p>The kinds of examples the model saw.</p></div>
-<div><span>Deployment distribution</span><p>The situations where people actually use it.</p></div>
-<div><span>Distribution shift</span><p>When those worlds do not match.</p></div>
+<div><span>Training distribution</span><p>The examples present in the data.</p></div>
+<div><span>Deployment distribution</span><p>The cases in reality where the model would be used.</p></div>
+<div><span>Distribution shift</span><p>A mismatch between worlds.</p></div>
 </div>
 <aside class="speaker-notes"><strong>Ask:</strong> In geometry, what does “plane” mean? In travel? A model needs context and suitable training coverage to disambiguate.</aside>
 </section>
@@ -303,7 +286,7 @@
 <label for="samplingTemperature">Temperature <output id="samplingTempOutput">0.7</output></label>
 <input id="samplingTemperature" max="2" min="0.1" step="0.1" type="range" value="0.7"/>
 <button class="primary" id="resampleButton" type="button">Sample 8 times</button>
-<p class="microcopy">Low temperature favors likely words. High temperature flattens the distribution and increases variety.</p>
+<p class="microcopy">🥶 low temperature just chooses things that are most likely. 🔥 high temperature makes things more varied.</p>
 </div>
 <div class="panel">
 <p class="experiment-prompt">After “math can be”:</p>
@@ -313,7 +296,7 @@
 <aside class="speaker-notes"><strong>Analogy:</strong> Training data writes the restaurant menu. Temperature changes whether you always order the bestseller or try something unusual.</aside>
 </section>
 <section aria-labelledby="slide-9-title" class="slide" data-audience-activity="challenge" data-audience-code="6241" data-audience-label="Solve the final challenge" data-title="Dataset challenge">
-<h2 id="slide-9-title">Can you reverse-engineer the dataset?</h2>
+<h2 id="slide-9-title">Reverse-engineering - what dataset did this?</h2>
 <div class="mystery-grid">
 <div class="panel mystery-output">
 <p class="experiment-prompt">Mystery model prompt: “The museum is…”</p>
@@ -328,8 +311,8 @@
 <h3>Which training set is most plausible?</h3>
 <div class="quiz-options" id="mysteryQuiz">
 <button data-answer="hours" type="button">Visitor-hours listings</button>
-<button data-answer="reviews" type="button">Enthusiastic visitor reviews</button>
 <button data-answer="geometry" type="button">Geometry textbooks</button>
+<button data-answer="reviews" type="button">Enthusiastic visitor reviews</button>
 </div>
 <p aria-live="polite" class="response-line" id="mysteryFeedback">Choose the evidence that best explains the probabilities.</p>
 </div>
@@ -338,7 +321,7 @@
 <aside class="speaker-notes"><strong>Bridge to the capstone:</strong> Once the audience identifies the likely source data, tell them they now get to create a dataset themselves and inspect the prediction it produces.</aside>
 </section><section aria-labelledby="slide-10-title" class="slide capstone-slide" data-audience-activity="live-dataset" data-audience-label="Build the final training dataset" data-title="Audience capstone">
 <h2 id="slide-10-title">Now you build the training data</h2>
-<p class="lede capstone-lede">Submit examples, moderate them, and watch the approved dataset change what the tiny model predicts.</p>
+<p class="lede capstone-lede">Submit sentences about the museum and watch the predictions change!</p>
 <div class="capstone-grid">
 <section aria-labelledby="liveDatasetTitle" class="live-exercise-panel">
 <div class="live-exercise-heading">
@@ -391,13 +374,6 @@
 <div class="generated-text" id="capstoneGeneratedText">The generated continuation will appear here.</div>
 </section>
 </div>
-<div class="final-takeaways">
-<div><span>1</span><p>Models learn statistical patterns from examples.</p></div>
-<div><span>2</span><p>Frequency, coverage, quality, and balance all matter.</p></div>
-<div><span>3</span><p>Outputs are clues about data—not proof of understanding.</p></div>
-</div>
-<p class="closing-line">To change a model’s future, examine the data that shaped its past.</p>
-<aside class="speaker-notes"><strong>Finale:</strong> Reveal the QR now. Let the moderator approve a focused set, select “Use approved examples,” test several prompts, and finalize when the dataset is ready. Close by connecting the result back to the examples the room supplied.</aside>
 </section>
 </main>
 <nav aria-label="Slide navigation" class="deck-nav">
