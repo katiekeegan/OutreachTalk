@@ -215,14 +215,14 @@ function barRows(items) {
 function renderPredictor(mount) {
   mount.innerHTML = `<div class="lab-stack">
     <section class="lab-card lab-stack">
-      <div class="field"><label for="pPreset">Training-data recipe</label><select id="pPreset"><option value="story">Story world</option><option value="math">Math world</option><option value="space">Space world</option><option value="mixed">Balanced mixture</option></select></div>
+      <div class="field"><label for="pPreset">Bookshelf</label><select id="pPreset"><option value="story">Story world</option><option value="math">Math world</option><option value="space">Space world</option><option value="mixed">Balanced mixture</option></select></div>
       <div class="field"><label for="pData">Training examples</label><textarea id="pData" spellcheck="false"></textarea></div>
-      <div class="button-row"><button id="pTrain" class="primary" type="button">Train model</button><button id="pReset" class="secondary" type="button">Reset examples</button></div>
+      <div class="button-row"><button id="pTrain" class="primary" type="button">All done!</button><button id="pReset" class="secondary" type="button">Reset examples</button></div>
       <p id="pStats" class="helper" aria-live="polite"></p>
     </section>
     <section class="lab-card lab-stack">
       <div class="field"><label for="pPrompt">Prompt</label><input id="pPrompt" value="once upon a" autocomplete="off" /></div>
-      <div class="range-field"><label for="pMemory">Memory <output id="pMemoryOut">2 words</output></label><input id="pMemory" type="range" min="1" max="4" value="2" /></div>
+      <div class="range-field"><label for="pMemory">Context <output id="pMemoryOut">2 words</output></label><input id="pMemory" type="range" min="1" max="4" value="2" /></div>
       <div class="range-field"><label for="pTemp">Temperature <output id="pTempOut">0.8</output></label><input id="pTemp" type="range" min="0.2" max="2" step="0.1" value="0.8" /></div>
       <div><h2>Next-word probabilities</h2><div id="pPredictions" aria-live="polite"></div></div>
       <button id="pGenerate" class="primary" type="button">Generate 12 words</button>
@@ -245,7 +245,7 @@ function renderPredictor(mount) {
   }
   function train() {
     model.train(data.value, Number(memory.value));
-    stats.textContent = `${model.tokenCount} tokens · ${model.vocabulary.size} unique words · memory ${memory.value}`;
+    stats.textContent = `${model.tokenCount} tokens · ${model.vocabulary.size} unique words · context ${memory.value}`;
     render();
   }
   function setPreset() { data.value = CORPORA[preset.value]; train(); }

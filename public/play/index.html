@@ -102,13 +102,13 @@
 <section aria-labelledby="slide-2-title" class="slide" data-title="Autoregression">
 <h2 id="slide-2-title">How a model generates text</h2>
 <div aria-label="Autoregressive generation steps" class="step-flow">
-<div class="step-card"><span class="step-number">1</span><strong>Read context</strong><code>The museum is</code></div>
+<div class="step-card"><span class="step-number">1</span><strong>Read context</strong><code>At 10 PM, the museum is</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
 <div class="step-card"><span class="step-number">2</span><strong>Score possibilities</strong><code>open 42% · full 23% · …</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
 <div class="step-card"><span class="step-number">3</span><strong>Choose a token</strong><code>open</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
-<div class="step-card"><span class="step-number">4</span><strong>Repeat</strong><code>The museum is open …</code></div>
+<div class="step-card"><span class="step-number">4</span><strong>Repeat</strong><code>At 10 PM, the museum is open …</code></div>
 </div>
 <div class="equation-card">
 <span class="equation">P(text) = ∏ P(next token | earlier tokens)</span>
@@ -155,21 +155,19 @@
 <section aria-labelledby="slide-3-title" class="slide" data-title="Tiny model demo">
 <h2 id="slide-3-title">Explore a tiny next-word predictor</h2>
 
-<div class="callout model-demo-intro">
-  Start with prepared datasets. Change the recipe, prompt, memory, and temperature to see which part of the behavior moves.
-</div><div class="lab-grid">
+<div class="lab-grid">
 <div class="panel">
-<label for="corpusPreset">Training-data recipe</label>
+<label for="corpusPreset">Bookshelf</label>
 <select id="corpusPreset">
 <option value="story">Story world</option>
 <option value="math">Math world</option>
 <option value="space">Space world</option>
 <option value="mixed">Balanced mixture</option>
 </select>
-<label for="trainingData">Editable training text</label>
+<label for="trainingData">Training Text</label>
 <textarea id="trainingData" rows="12" spellcheck="false"></textarea>
 <div class="button-row">
-<button class="primary" id="trainButton" type="button">Train model</button>
+<button class="primary" id="trainButton" type="button">All done!</button>
 <button id="resetCorpus" type="button">Reset</button>
 </div>
 <p aria-live="polite" class="microcopy" id="trainingStats"></p>
@@ -178,7 +176,7 @@
 <label for="predictionPrompt">Prompt</label>
 <input autocomplete="off" id="predictionPrompt" value="once upon a"/>
 <div class="control-row">
-<label for="ngramOrder">Memory: <span id="ngramValue">2</span> previous words</label>
+<label for="ngramOrder">Context: <span id="ngramValue">2</span> previous words</label>
 <input id="ngramOrder" max="4" min="1" step="1" type="range" value="2"/>
 </div>
 <div class="control-row">
@@ -197,7 +195,6 @@
 <aside class="speaker-notes"><strong>Prepared-data demo:</strong> Compare story, math, space, and mixed corpora. Save the audience-built dataset for the final capstone, after visitors have learned what frequency, coverage, representation, context, and sampling do.</aside>
 </section>
 <section aria-labelledby="slide-4-title" class="slide" data-audience-activity="frequency" data-audience-code="2049" data-audience-label="Change the frequencies" data-title="Data frequency">
-<h2 id="slide-4-title">Frequency becomes probability</h2>
 <div class="experiment-grid">
 <div class="panel">
 <p class="experiment-prompt">After “the shape is”:</p>
@@ -221,7 +218,6 @@
 <p class="takeaway" id="frequencyTakeaway"></p>
 </div>
 </div>
-<div class="callout">More examples usually mean more probability—unless model design, context, or data quality changes the pattern.</div>
 <aside class="speaker-notes"><strong>Audience move:</strong> Ask someone to “program” the model by moving sliders. They are programming with examples, not explicit rules.</aside>
 </section>
 <section aria-labelledby="slide-5-title" class="slide" data-audience-activity="coverage" data-audience-code="5827" data-audience-label="Change the training shelf" data-title="Missing data">
@@ -294,7 +290,7 @@
 <aside class="speaker-notes"><strong>Ask:</strong> In geometry, what does “plane” mean? In travel? A model needs context and suitable training coverage to disambiguate.</aside>
 </section>
 <section aria-labelledby="slide-8-title" class="slide" data-audience-activity="temperature" data-audience-code="3506" data-audience-label="Change temperature" data-title="Sampling">
-<h2 id="slide-8-title">Training data shapes the menu; sampling chooses the meal</h2>
+<h2 id="slide-8-title">Fighting memorization 🔥</h2>
 <div class="sampling-grid">
 <div class="panel">
 <label for="samplingTemperature">Temperature <output id="samplingTempOutput">0.7</output></label>
@@ -307,7 +303,6 @@
 <div class="sample-results" id="sampleResults"></div>
 </div>
 </div>
-<div class="callout">Changing temperature does not add knowledge. It changes how boldly the model samples from what it learned.</div>
 <aside class="speaker-notes"><strong>Analogy:</strong> Training data writes the restaurant menu. Temperature changes whether you always order the bestseller or try something unusual.</aside>
 </section>
 <section aria-labelledby="slide-9-title" class="slide" data-audience-activity="challenge" data-audience-code="6241" data-audience-label="Solve the final challenge" data-title="Dataset challenge">

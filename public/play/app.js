@@ -381,7 +381,7 @@ function setCorpus(name) {
 function trainAndRender() {
   const order = Number(ngramOrder.value);
   model.train(trainingData.value, order);
-  trainingStats.textContent = `${model.tokenCount} tokens · ${model.vocabulary.size} unique words · ${order}-word memory`;
+  trainingStats.textContent = `${model.tokenCount} tokens · ${model.vocabulary.size} unique words · ${order}-word context`;
   renderPredictions();
 }
 
@@ -420,7 +420,7 @@ function renderAudienceCapstone() {
     bars.appendChild(note);
   }
   output.textContent = model.generate(promptInput.value, 12, Number(temperature.value)) || 'No continuation was generated.';
-  stats.textContent = `${model.tokenCount} approved-data tokens · ${model.vocabulary.size} unique words · ${model.order}-word memory`;
+  stats.textContent = `${model.tokenCount} approved-data tokens · ${model.vocabulary.size} unique words · ${model.order}-word context`;
 }
 
 globalThis.OutreachTinyModel = {
@@ -429,7 +429,7 @@ globalThis.OutreachTinyModel = {
     if (!clean.length) return false;
     trainingData.value = clean.join('\n');
     model.train(trainingData.value, Number(ngramOrder.value));
-    trainingStats.textContent = `${model.tokenCount} tokens · ${model.vocabulary.size} unique words · ${model.order}-word memory`;
+    trainingStats.textContent = `${model.tokenCount} tokens · ${model.vocabulary.size} unique words · ${model.order}-word context`;
     renderPredictions();
     audienceCorpusLoaded = true;
     renderAudienceCapstone();
