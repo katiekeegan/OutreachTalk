@@ -96,6 +96,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 .slide > * { max-width: 1250px; margin-left: auto; margin-right: auto; }
 
+.paper-title-page { margin-top: 2rem; }
+.paper-title-page img {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  object-position: left center;
+  background: white;
+  border-radius: var(--radius);
+}
+.paper-title-page figcaption { margin-top: .8rem; color: var(--muted); font-size: .95rem; }
+
 h1, h2, h3, p { margin-top: 0; }
 h1, h2 { letter-spacing: -.03em; line-height: 1.05; }
 h1 { font-size: clamp(3.3rem, 8vw, 7.8rem); max-width: 900px; margin-bottom: 1.5rem; }
