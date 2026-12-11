@@ -100,7 +100,7 @@
   <div class="callout reveal-item">For example, the chance that the next token is “open,” given the context “At 10 PM, the museum is,” is a conditional probability.</div>
 </section>
 <section aria-labelledby="slide-2-title" class="slide" data-title="Autoregression">
-<h2 id="slide-2-title">How a model generates text</h2>
+<h2 id="slide-2-title">Predict the next token</h2>
 <div aria-label="Autoregressive generation steps" class="step-flow">
 <div class="step-card"><span class="step-number">1</span><strong>Read context</strong><code>At 10 PM, the museum is</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
@@ -111,29 +111,19 @@
 <div class="step-card"><span class="step-number">4</span><strong>Repeat</strong><code>At 10 PM, the museum is open …</code></div>
 </div>
 <div class="equation-card">
-<span class="equation">P(text) = ∏ P(next token | earlier tokens)</span>
+<span class="equation">P(next token = “open” | “At 10 PM, the museum is”) = 0.42</span>
 </div>
+<div class="callout">At each step, the model estimates conditional probabilities for possible next tokens, given the context so far.</div>
 <aside class="speaker-notes"><strong>Demo idea:</strong> Have four volunteers hold cards: context, probabilities, chosen word, new context. Walk the loop physically.</aside>
 </section>
-<section aria-labelledby="slide-prod-title" class="slide" data-title="What ∏ means">
-<h2 id="slide-prod-title">∏ just means "multiply them all together"</h2>
-<div class="howknow-layout">
-  <div class="reveal-item callout">
-    To compute the probability of a sentence being generated, we multiply the probability of all the words coming before it. Rarer words shrink probabilities in the product.
-  </div>
-  <div class="reveal-item prod-example">
-    <p class="prod-label">P("The cat sat")</p>
-    <div class="prod-steps">
-      <div class="prod-step">P(cat | The)<span class="prod-val">= 0.30</span></div>
-      <div class="prod-times">×</div>
-      <div class="prod-step">P(sat | The, cat)<span class="prod-val">= 0.55</span></div>
-      <div class="prod-times">×</div>
-      <div class="prod-step">P(END | The, cat, sat)<span class="prod-val">= 0.40</span></div>
-      <div class="prod-times prod-equals">=</div>
-      <div class="prod-step prod-result">P("The cat sat")<span class="prod-val">≈ 0.066</span></div>
-    </div>
-  </div>
+<section aria-labelledby="slide-prod-title" class="slide" data-title="Conditional probabilities">
+<h2 id="slide-prod-title">Conditional probability for the next token</h2>
+<div class="callout">A conditional probability is the chance of a particular next token, given the context the model has seen so far.</div>
+<div class="equation-card">
+<p class="equation">P(next token = “open” | “At 10 PM, the museum is”) = 0.42</p>
+<p class="equation">P(next token = “full” | “At 10 PM, the museum is”) = 0.23</p>
 </div>
+<div class="callout">Change the context and these next-token probabilities can change. Once a token is chosen, it joins the context for the next prediction.</div>
 </section>
   <section aria-labelledby="slide-parrot-temp-title" class="slide" data-title="Parroting vs. Understanding">
 <h2 id="slide-parrot-temp-title">Person or Parrot?</h2>
