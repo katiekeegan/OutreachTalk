@@ -65,8 +65,25 @@
   </ul>
 </div>
 </section>
-<section aria-labelledby="slide-frequency-intro-title" class="slide" data-title="From examples to frequencies">
-  <h2 id="slide-frequency-intro-title">Start with the examples</h2>
+<section aria-labelledby="slide-catprob-title" class="slide" data-title="Probability in action">
+<h2 id="slide-catprob-title">The cat sat on the…</h2>
+<div class="howknow-layout">
+  <div class="reveal-item cat-prob-block callout">
+    <p class="cat-intro">A language model learns <strong>patterns</strong> from enormous amounts of text and uses <strong>probability</strong> to predict what comes next.</p>
+    <p class="cat-prompt-label">The cat sat on the…</p>
+    <div class="cat-bars">
+      <div class="cat-bar"><span class="cat-word">mat</span><div class="cat-track"><div class="cat-fill" style="--w:55%"></div></div><span class="cat-pct">55%</span></div>
+      <div class="cat-bar"><span class="cat-word">floor</span><div class="cat-track"><div class="cat-fill" style="--w:25%"></div></div><span class="cat-pct">25%</span></div>
+      <div class="cat-bar"><span class="cat-word">chair</span><div class="cat-track"><div class="cat-fill" style="--w:15%"></div></div><span class="cat-pct">15%</span></div>
+      <div class="cat-bar"><span class="cat-word">moon</span><div class="cat-track"><div class="cat-fill" style="--w:5%"></div></div><span class="cat-pct">5%</span></div>
+    </div>
+  </div>
+  <div class="reveal-item closing-q callout">
+    <p class="transition-q"><em>Where do these probabilities come from?</em></p>
+  </div>
+</div>
+</section>
+  <section aria-labelledby="slide-frequency-intro-title" class="slide" data-title="From examples to frequencies">
   <div class="callout">
     <p>Imagine 20 training examples that begin “The cat sat on the…”. Count which next token follows that same context.</p>
     <div aria-label="Next-token frequencies in 20 training examples" class="frequency-counts">
@@ -104,24 +121,6 @@
     <p class="frequency-total">Each frequency is its count divided by all 20 matching examples.</p>
   </div>
 </section>
-<section aria-labelledby="slide-catprob-title" class="slide" data-title="Probability in action">
-<h2 id="slide-catprob-title">The cat sat on the…</h2>
-<div class="howknow-layout">
-  <div class="reveal-item cat-prob-block callout">
-    <p class="cat-intro">A language model learns <strong>patterns</strong> from enormous amounts of text and uses <strong>probability</strong> to predict what comes next.</p>
-    <p class="cat-prompt-label">The cat sat on the…</p>
-    <div class="cat-bars">
-      <div class="cat-bar"><span class="cat-word">mat</span><div class="cat-track"><div class="cat-fill" style="--w:55%"></div></div><span class="cat-pct">55%</span></div>
-      <div class="cat-bar"><span class="cat-word">floor</span><div class="cat-track"><div class="cat-fill" style="--w:25%"></div></div><span class="cat-pct">25%</span></div>
-      <div class="cat-bar"><span class="cat-word">chair</span><div class="cat-track"><div class="cat-fill" style="--w:15%"></div></div><span class="cat-pct">15%</span></div>
-      <div class="cat-bar"><span class="cat-word">moon</span><div class="cat-track"><div class="cat-fill" style="--w:5%"></div></div><span class="cat-pct">5%</span></div>
-    </div>
-  </div>
-  <div class="reveal-item closing-q callout">
-    <p class="transition-q"><em>Where do these probabilities come from?</em></p>
-  </div>
-</div>
-</section>
 <section aria-labelledby="slide-context-title" class="slide" data-title="Context and tokens">
 <h2 id="slide-context-title">Context and tokens</h2>
   <ul class="expository-list">
@@ -141,16 +140,16 @@
 <section aria-labelledby="slide-2-title" class="slide" data-title="Autoregression">
 <h2 id="slide-2-title">Predict the next token</h2>
 <div aria-label="Autoregressive generation steps" class="step-flow">
-<div class="step-card"><span class="step-number">1</span><strong>Read context</strong><code>At 10 PM, the museum is</code></div>
+<div class="step-card"><span class="step-number">1</span><strong>Read context</strong><code>At 8 AM, the museum is</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
 <div class="step-card"><span class="step-number">2</span><strong>Score possibilities</strong><code>open 42% · full 23% · …</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
 <div class="step-card"><span class="step-number">3</span><strong>Choose a token</strong><code>open</code></div>
 <div aria-hidden="true" class="flow-arrow">→</div>
-<div class="step-card"><span class="step-number">4</span><strong>Repeat</strong><code>At 10 PM, the museum is open …</code></div>
+<div class="step-card"><span class="step-number">4</span><strong>Repeat</strong><code>At 8 AM, the museum is open …</code></div>
 </div>
 <div class="equation-card">
-<span class="equation">P(next token = “open” | “At 10 PM, the museum is”) = 0.42</span>
+<span class="equation">P(next token = “open” | “At 8 AM, the museum is”) = 0.42</span>
 </div>
 <div class="callout">At each step, the model estimates conditional probabilities for possible next tokens, given the context so far.</div>
 <aside class="speaker-notes"><strong>Demo idea:</strong> Have four volunteers hold cards: context, probabilities, chosen word, new context. Walk the loop physically.</aside>
@@ -159,8 +158,8 @@
 <h2 id="slide-prod-title">Conditional probability for the next token</h2>
 <div class="callout">A conditional probability is the chance of a particular next token, given the context the model has seen so far.</div>
 <div class="equation-card">
-<p class="equation">P(next token = “open” | “At 10 PM, the museum is”) = 0.42</p>
-<p class="equation">P(next token = “full” | “At 10 PM, the museum is”) = 0.23</p>
+<p class="equation">P(next token = “open” | “At 8 AM, the museum is”) = 0.42</p>
+<p class="equation">P(next token = “full” | “At 8 AM, the museum is”) = 0.23</p>
 </div>
 <div class="callout">Change the context and these next-token probabilities can change. Once a token is chosen, it joins the context for the next prediction.</div>
 </section>
@@ -169,7 +168,7 @@
 <ul class="expository-list">
   <li class="reveal-item">We can always just choose the most likely next token - but this is just repeating patterns from the data! 🦜</li>
   <li class="reveal-item">How can we make our model sound more "creative" and "original"?</li>
-  <li class="reveal-item"><strong>Temperature:</strong> a way of controlling how parrot-like or text generator is.</li>
+  <li class="reveal-item"><strong>Temperature:</strong> a way of controlling how parrot-like our text generator is.</li>
   <ul class="expository-list">
     <li class="reveal-item"><strong>Low temperature:</strong> always choose the next token with the highest probability</li>
     <li class="reveal-item"><strong>High temperature:</strong> "flatten" probabilities to make tokens that are less likely in the data have higher chance of being predicted</li>
