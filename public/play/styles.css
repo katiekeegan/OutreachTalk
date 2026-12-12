@@ -78,6 +78,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 }
 
 .slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
   position: absolute;
   inset: 0;
   overflow-y: auto;
@@ -94,7 +97,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 }
 .slide.exit-left { transform: translateX(-3vw); }
 
-.slide > * { max-width: 1250px; margin-left: auto; margin-right: auto; }
+.slide > * {
+  width: 100%;
+  max-width: 1250px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
 .paper-title-page { margin-top: 2rem; }
 .paper-title-page img {
@@ -117,7 +125,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.025em; }
 
 .lede { max-width: 760px; font-size: clamp(1.2rem, 2.3vw, 1.8rem); line-height: 1.45; }
 
-.hero-grid, .lab-grid, .experiment-grid, .split-demo, .bias-demo, .sampling-grid, .mystery-grid {
+.hero-grid, .lab-grid, .experiment-grid, .split-demo, .bias-demo, .mystery-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
   gap: clamp(1.4rem, 4vw, 4rem);
@@ -233,10 +241,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent-2); }
 .prediction-cloud span { padding: .7rem 1rem; border-radius: 999px; background: rgba(255,255,255,0.15); color: var(--ink); font-weight: 900; font-size: calc(.8rem + var(--prob) * .025rem); opacity: calc(.7 + var(--prob) / 300); }
 .definition-grid { grid-template-columns: repeat(3, 1fr); }
 
-.sample-results { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
-.sample-chip { padding: .7rem .9rem; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,0.06); font-weight: 700; text-align: center; animation: pop .2s ease both; }
-@keyframes pop { from { transform: scale(.85); opacity: 0; } }
-
 .mystery-predictions { display: grid; gap: .8rem; }
 .mystery-predictions > span { position: relative; overflow: hidden; z-index: 0; display: flex; justify-content: space-between; padding: .9rem 1rem; border-radius: 12px; background: rgba(23,32,51,.06); font-weight: 900; }
 .mystery-predictions > span::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); z-index: -1; background: rgba(240,93,61,.22); }
@@ -279,8 +283,8 @@ body.show-notes .speaker-notes { display: block; }
   body { overflow: auto; }
   .slides { position: relative; inset: auto; padding-top: var(--topbar-height); padding-bottom: 64px; }
   .slide { position: relative; display: none; min-height: calc(100vh - 128px); padding: 2rem 1.2rem 3rem; }
-  .slide.active { display: block; }
-  .hero-grid, .lab-grid, .experiment-grid, .split-demo, .bias-demo, .sampling-grid, .mystery-grid, .context-stage { grid-template-columns: 1fr; }
+  .slide.active { display: flex; }
+  .hero-grid, .lab-grid, .experiment-grid, .split-demo, .bias-demo, .mystery-grid, .context-stage { grid-template-columns: 1fr; }
   .probability-sculpture { min-height: 370px; transform: scale(.72); margin: -3rem 0; }
   .step-flow { grid-template-columns: 1fr; }
   .flow-arrow { transform: rotate(90deg); justify-self: center; }

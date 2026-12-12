@@ -1,0 +1,89 @@
+.audience-page {
+  color-scheme: dark;
+  --ink: #f0ece3;
+  --muted: #b7c1c8;
+  --paper: #1c2b3a;
+  --card: rgba(255, 255, 255, 0.035);
+  --line: rgba(255, 255, 255, 0.15);
+  --accent: #e8834a;
+  --accent-dark: #c96a35;
+  --success: #7eaa9b;
+  --success-bg: rgba(126, 170, 155, 0.16);
+  --warning: #c9ad68;
+  --warning-bg: rgba(201, 173, 104, 0.16);
+  --danger: #e8834a;
+  --danger-bg: rgba(232, 131, 74, 0.16);
+  --pending: #c9ad68;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.audience-page .role-header {
+  background: #131f2c;
+  border-color: var(--line);
+}
+
+.audience-page .brand-mark {
+  border-radius: 6px;
+}
+
+.audience-page .card {
+  box-shadow: none;
+}
+
+.audience-page input[type="text"],
+.audience-page input[type="password"],
+.audience-page textarea {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+}
+
+.audience-page input::placeholder,
+.audience-page textarea::placeholder {
+  color: var(--muted);
+}
+
+.audience-page input:focus,
+.audience-page textarea:focus,
+.audience-page button:focus-visible {
+  outline-color: rgba(140, 169, 186, 0.45);
+}
+
+.audience-page .primary {
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.audience-page .primary:hover {
+  background: var(--accent-dark);
+}
+
+.audience-page .secondary,
+.audience-page .submission-item,
+.audience-page .metric {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.audience-page .empty-state {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.audience-page .status-approved,
+.audience-page .status-open {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.audience-page .status-pending {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.audience-page .status-rejected,
+.audience-page .status-finalized {
+  color: var(--danger);
+  background: var(--danger-bg);
+}

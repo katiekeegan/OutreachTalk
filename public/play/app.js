@@ -598,42 +598,6 @@ document.querySelector('.world-switcher').addEventListener('click', event => {
   renderWorld(button.dataset.world);
 });
 
-// Temperature sampling experiment
-const BASE_SAMPLING = [
-  ['beautiful', 0.43],
-  ['surprising', 0.27],
-  ['playful', 0.17],
-  ['useful', 0.09],
-  ['purple', 0.04]
-];
-const samplingTemperature = document.getElementById('samplingTemperature');
-function weightedSample(items, temp) {
-  const weighted = items.map(([word, p]) => [word, Math.pow(p, 1 / temp)]);
-  const total = weighted.reduce((sum, [, p]) => sum + p, 0);
-  let cursor = Math.random() * total;
-  for (const [word, p] of weighted) {
-    cursor -= p;
-    if (cursor <= 0) return word;
-  }
-  return weighted.at(-1)[0];
-}
-function renderSamples() {
-  const container = document.getElementById('sampleResults');
-  const temp = Number(samplingTemperature.value);
-  container.innerHTML = '';
-  for (let i = 0; i < 8; i++) {
-    const chip = document.createElement('span');
-    chip.className = 'sample-chip';
-    chip.style.animationDelay = `${i * 35}ms`;
-    chip.textContent = weightedSample(BASE_SAMPLING, temp);
-    container.appendChild(chip);
-  }
-}
-samplingTemperature.addEventListener('input', () => {
-  document.getElementById('samplingTempOutput').textContent = Number(samplingTemperature.value).toFixed(1);
-});
-document.getElementById('resampleButton').addEventListener('click', renderSamples);
-
 // Final quiz
 const mysteryFeedback = document.getElementById('mysteryFeedback');
 document.getElementById('mysteryQuiz').addEventListener('click', event => {
