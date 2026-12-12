@@ -285,6 +285,7 @@ body.show-notes .speaker-notes { display: block; }
   .slide { position: relative; display: none; min-height: calc(100vh - 128px); padding: 2rem 1.2rem 3rem; }
   .slide.active { display: flex; }
   .hero-grid, .lab-grid, .experiment-grid, .split-demo, .bias-demo, .mystery-grid, .context-stage { grid-template-columns: 1fr; }
+  .frequency-count-row { grid-template-columns: 4rem minmax(70px, 1fr) 2.5rem 3rem; gap: .55rem; }
   .probability-sculpture { min-height: 370px; transform: scale(.72); margin: -3rem 0; }
   .step-flow { grid-template-columns: 1fr; }
   .flow-arrow { transform: rotate(90deg); justify-self: center; }
@@ -424,6 +425,13 @@ p, li { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 .closing-q { font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.5; }
 .closing-q strong { font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
 .transition-q { margin: 1rem 0 0; font-size: clamp(1.1rem, 1.7vw, 1.4rem); color: var(--gold); }
+.frequency-counts { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.frequency-count-row { display: grid; grid-template-columns: 90px minmax(100px, 1fr) 4rem 4rem; gap: .8rem; align-items: center; }
+.frequency-count-header { color: var(--accent-2); font-size: .9rem; font-weight: 800; }
+.frequency-count-row > :nth-child(3),
+.frequency-count-row > :nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; }
+.frequency-count-row > :nth-child(4) { color: var(--gold); font-weight: 800; }
+.frequency-total { margin: 1rem 0 0; color: var(--accent-2); font-size: 1rem; }
 
 
 /* ── Product symbol explanation ── */

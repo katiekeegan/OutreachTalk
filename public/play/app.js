@@ -364,11 +364,14 @@ if (openingChoicesEl) {
 
 // Interactive n-gram lab
 const model = new NGramModel(2);
+const capstoneModel = new NGramModel(2);
 const trainingData = document.getElementById('trainingData');
 const corpusPreset = document.getElementById('corpusPreset');
 const predictionPrompt = document.getElementById('predictionPrompt');
 const ngramOrder = document.getElementById('ngramOrder');
 const temperature = document.getElementById('temperature');
+const capstoneContext = document.getElementById('capstoneContext');
+const capstoneTemperature = document.getElementById('capstoneTemperature');
 const predictionBars = document.getElementById('predictionBars');
 const generatedText = document.getElementById('generatedText');
 const trainingStats = document.getElementById('trainingStats');
@@ -386,6 +389,7 @@ function trainAndRender() {
 }
 
 let audienceCorpusLoaded = false;
+let audienceCorpus = '';
 
 function renderAudienceCapstone() {
   const bars = document.getElementById('capstonePredictionBars');
@@ -400,7 +404,8 @@ function renderAudienceCapstone() {
     return;
   }
 
-  const result = model.predict(promptInput.value, Number(temperature.value), 6);
+  const temperatureValue = Number(capstoneTemperature.value);
+  const result = capstoneModel.predict(promptInput.value, temperatureValue, 6);
   bars.innerHTML = '';
   if (!result.predictions.length) {
     bars.innerHTML = '<p class="microcopy">No continuation matches this prompt. Try words that occur in the approved examples.</p>';
@@ -419,16 +424,18 @@ function renderAudienceCapstone() {
     note.textContent = `Using the longest matching context: ${result.context}`;
     bars.appendChild(note);
   }
-  output.textContent = model.generate(promptInput.value, 12, Number(temperature.value)) || 'No continuation was generated.';
-  stats.textContent = `${model.tokenCount} approved-data tokens · ${model.vocabulary.size} unique words · ${model.order}-word context`;
+  output.textContent = capstoneModel.generate(promptInput.value, 12, temperatureValue) || 'No continuation was generated.';
+  stats.textContent = `${capstoneModel.tokenCount} approved-data tokens · ${capstoneModel.vocabulary.size} unique words · ${capstoneModel.order}-word context`;
 }
 
 globalThis.OutreachTinyModel = {
   loadAudienceCorpus(examples) {
     const clean = Array.isArray(examples) ? examples.map(String).map(item => item.trim()).filter(Boolean) : [];
     if (!clean.length) return false;
+    audienceCorpus = clean.join('\n');
     trainingData.value = clean.join('\n');
     model.train(trainingData.value, Number(ngramOrder.value));
+    capstoneModel.train(audienceCorpus, Number(capstoneContext.value));
     trainingStats.textContent = `${model.tokenCount} tokens · ${model.vocabulary.size} unique words · ${model.order}-word context`;
     renderPredictions();
     audienceCorpusLoaded = true;
@@ -491,6 +498,16 @@ document.getElementById('clearGeneration').addEventListener('click', () => {
 
 document.getElementById('runAudienceModelButton')?.addEventListener('click', renderAudienceCapstone);
 document.getElementById('capstonePrompt')?.addEventListener('input', () => {
+  if (audienceCorpusLoaded) renderAudienceCapstone();
+});
+capstoneContext.addEventListener('input', () => {
+  document.getElementById('capstoneContextValue').textContent = capstoneContext.value;
+  if (!audienceCorpusLoaded) return;
+  capstoneModel.train(audienceCorpus, Number(capstoneContext.value));
+  renderAudienceCapstone();
+});
+capstoneTemperature.addEventListener('input', () => {
+  document.getElementById('capstoneTemperatureValue').textContent = Number(capstoneTemperature.value).toFixed(1);
   if (audienceCorpusLoaded) renderAudienceCapstone();
 });
 
@@ -617,7 +634,6 @@ setCorpus('story');
 renderFrequency();
 renderRepresentation();
 renderWorld('geometry');
-renderSamples();
 
 // Peanut-butter choice buttons — highlight selection
 document.querySelectorAll('.pb-choice').forEach(btn => {
